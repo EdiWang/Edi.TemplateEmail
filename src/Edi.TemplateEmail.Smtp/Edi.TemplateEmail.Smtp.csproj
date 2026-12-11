@@ -4,7 +4,7 @@
 		<PackageTags>Email SMTP MailKit</PackageTags>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="MailKit" Version="4.18.2" />
+		<PackageReference Include="MailKit" Version="5.1.0" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.*" />
 	</ItemGroup>
 	<ItemGroup>

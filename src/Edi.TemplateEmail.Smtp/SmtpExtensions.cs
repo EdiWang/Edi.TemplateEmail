@@ -99,7 +99,8 @@ public static class SmtpExtensions
                 await smtp.AuthenticateAsync(settings.SmtpSettings.SmtpUserName, settings.SmtpSettings.SmtpPassword, cancellationToken);
             }
 
-            return await smtp.SendAsync(messageToSend, cancellationToken: cancellationToken);
+            var result = await smtp.SendAsync(new SmtpSendRequest(messageToSend), cancellationToken);
+            return result.ResponseText;
         }
         finally
         {

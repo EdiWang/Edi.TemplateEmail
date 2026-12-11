@@ -441,14 +441,14 @@ public class SmtpDeliveryTests
             return AuthenticateException is null ? Task.CompletedTask : Task.FromException(AuthenticateException);
         }
 
-        public override Task<string> SendAsync(FormatOptions options, MimeMessage message, CancellationToken cancellationToken = default, ITransferProgress progress = null)
+        public override async Task<SendResult> SendAsync(FormatOptions options, ISendRequest request, CancellationToken cancellationToken = default)
         {
             Calls.Add("send");
-            SentMessage = message;
+            SentMessage = request.Message;
             SendToken = cancellationToken;
             cancellationToken.ThrowIfCancellationRequested();
             OnSend?.Invoke();
-            return SendTask;
+            return new SendResult(await SendTask, [], []);
         }
 
         public override Task DisconnectAsync(bool quit, CancellationToken cancellationToken = default)
